@@ -1,0 +1,7 @@
+{
+  "devDependencies": {
+    "@tsconfig/node24": "^24.0.6",
+    "@types/node": "^26.6.12",
+    "@vue/tsconfig": "^0.9.1"
+  }
+}
