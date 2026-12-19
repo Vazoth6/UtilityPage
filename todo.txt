@@ -1,0 +1,5 @@
+1. Instalação da infrestrutura ✓
+2. Página Inicial
+    2.1 Barra de navegação
+    2.2 Rodapé
+3. Histórico de utilização

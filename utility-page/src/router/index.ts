@@ -1,8 +1,19 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [],
+  history: createWebHistory(),
+  routes: [
+    { 
+      path: '/',
+      name: 'home',
+      component: () => import('../views/HomeView.vue'),
+    },
+    {
+      path: '/tools/:category/:tool',
+      name: 'tool',
+      component: () => import('../views/ToolView.vue'),
+    },
+  ],
 })
 
 export default router
