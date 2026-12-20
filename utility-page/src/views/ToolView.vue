@@ -1,48 +1,28 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-impor
+import { toolConfigs } from '../data/tools'
+import CalculatorTool from '../components/tools/CalculatorTools.vue'
+import ConverterTool from '../components/tools/ConverterTools.vue'
+import ValidatorTool from '../components/tools/ValidatorTools.vue'
 
 const route = useRoute()
 
-const toolConfigs = {
-  'calculator/1': {
-    title: 'Calculator 1',
-    description: 'Basic arithmetic calculator.',
-  },
-  'calculator/2': {
-    title: 'Calculator 2',
-    description: 'Scientific calculator.',
-  },
-  'converter/1': {
-    title: 'Converter 1',
-    description: 'Unit converter.',
-  },
-  'converter/2': {
-    title: 'Converter 2',
-    description: 'Currency converter.',
-  },
-  'validator/1': {
-    title: 'JSON Validator',
-    description: 'Validate JSON syntax.',
-  },
-  'validator/2': {
-    title: 'Password Validator',
-    description: 'Check password strength.',
-  },
-  'validator/3': {
-    title: 'URL Validator',
-    description: 'Validate URL format.',
-  },
+const toolComponents = {
+  calculator: CalculatorTool,
+  converter: ConverterTool,
+  validator: ValidatorTool,
 }
 
 const config = computed(
   () => toolConfigs[`${route.params.category}/${route.params.tool}`]
 )
+
+const activeComponent = computed(() => toolComponents[route.params.category])
 </script>
 
 <template>
-  <section v-if="config" class="space-y-4">
+  <section v-if="config" class="space-y-6">
     <header>
       <h1 class="text-3xl font-bold tracking-tight text-slate-900">
         {{ config.title }}
@@ -50,12 +30,12 @@ const config = computed(
       <p class="mt-2 text-slate-600">{{ config.description }}</p>
     </header>
 
-    <!-- Shared tool UI will go here -->
-    <div class="rounded-xl border border-slate-200 p-6">
-      <p class="text-sm text-slate-500">
-        Tool interface goes here.
-      </p>
-    </div>
+    <component
+      :is="activeComponent"
+      v-if="activeComponent"
+      :tool="route.params.tool"
+    />
+    <p v-else class="text-sm text-slate-500">No UI for this category yet.</p>
   </section>
 
   <section v-else class="space-y-2">

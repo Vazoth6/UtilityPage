@@ -2,8 +2,8 @@ export const toolGroups = [
     {
         label: 'Calculator',
         items: [
-            { name: 'Calculator 1', to: '/tools/calculator/1', description: 'A simple calculator for basic arithmetic operations.' },
-            { name: 'Calculator 2', to: '/tools/calculator/2', description: 'A more advanced calculator with scientific functions.' },
+            { name: 'Basic Calculator', to: '/tools/calculator/basic-calculator', description: 'A simple calculator for basic arithmetic operations.' },
+            { name: 'Scientific Calculator', to: '/tools/calculator/scientific', description: 'A more advanced calculator with scientific functions.' },
         ],
     },
     {

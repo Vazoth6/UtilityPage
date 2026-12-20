@@ -11,19 +11,12 @@ const toolsOpen = ref(false)
     <div class="mx-auto flex max-w-6xl items-center justify-start gap-6 px-4 py-3">
 
       <!-- Brand -->
-      <RouterLink to="/" class="text-lg font-bold tracking-tight">
+      <RouterLink to="/home" class="text-lg font-bold tracking-tight">
         Handy Tools
       </RouterLink>
 
       <!-- Buttons -->
-      <div class="mx-auto flex items-center gap-2">
-        <RouterLink
-          to="/"
-          class="rounded-lg px-4 py-2 text-sm font-medium hover:bg-slate-700"
-          active-class="bg-slate-700"
-        >
-          Main Page
-        </RouterLink>
+      <div class="flex items-center gap-2">
 
         <!-- Dropdown wrapper -->
         <div class="relative">
@@ -47,7 +40,14 @@ const toolsOpen = ref(false)
             </svg>
           </button>
 
-          <Transition enter-active-class="transition duration-150 ease-out" enter-from-class="opacity-0 scale-95 -translate-y-1" enter-to-class="opacity-100 scale-100 translate-y-0" leave-active-class="transition duration-100 ease-in"leave-from-class="opacity-100 scale-100 translate-y-0" leave-to-class="opacity-0 scale-95 -translate-y-1">
+          <Transition 
+            enter-active-class="transition duration-150 ease-out" 
+            enter-from-class="opacity-0 scale-95 -translate-y-1" 
+            enter-to-class="opacity-100 scale-100 translate-y-0" 
+            leave-active-class="transition duration-100 ease-in" 
+            leave-from-class="opacity-100 scale-100 translate-y-0" 
+            leave-to-class="opacity-0 scale-95 -translate-y-1"
+          >
             <!-- Dropdown menu -->
             <div v-if="toolsOpen" class="absolute left-1/2 mt-2 flex -translate-x-1/2 gap-8 rounded-lg border border-slate-700 bg-slate-800 p-4 shadow-lg">
                 <div v-for="group in toolGroups" :key="group.label" class="min-w-40">

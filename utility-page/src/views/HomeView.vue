@@ -14,6 +14,17 @@ import { RouterLink } from 'vue-router'
     </header>
 
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+      <RouterLink
+        to="/tools/calculator"
+        class="rounded-xl border border-slate-200 p-5 transition hover:border-indigo-400 hover:shadow-md"
+      >
+        <h2 class="font-semibold text-slate-900">Calculator</h2>
+        <p class="mt-1 text-sm text-slate-600">
+          Perform calculations with ease.
+        </p>
+      </RouterLink>
+
       <RouterLink
         to="/tools/converter"
         class="rounded-xl border border-slate-200 p-5 transition hover:border-indigo-400 hover:shadow-md"
